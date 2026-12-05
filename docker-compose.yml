@@ -1,0 +1,28 @@
+# Local infrastructure. Application code is NOT in here yet — only stateful services.
+# Start with:  docker compose up -d db
+# Stop with:   docker compose down
+# Wipe data:   docker compose down -v
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: codeevalx-db
+    environment:
+      POSTGRES_DB: ${DB_NAME:-codeevalx}
+      POSTGRES_USER: ${DB_USER:-codeevalx}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-codeevalx}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - codeevalx-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # "healthy" means the server accepts connections, not merely that the container runs.
+      # docker compose up --wait will block until this passes.
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-codeevalx} -d ${DB_NAME:-codeevalx}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  codeevalx-pgdata:
