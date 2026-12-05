@@ -14,7 +14,7 @@ batch-level and student-level performance analytics.
 
 | Milestone | Title | Status |
 |---|---|---|
-| M0 | Bootstrap & vertical slice | 🚧 in progress |
+| M0 | Bootstrap & vertical slice | ✅ done — `v0.0.1` |
 | M1 | Requirements & domain model | ⬜ |
 | M2 | Backend skeleton | ⬜ |
 | M3 | Database layer | ⬜ |

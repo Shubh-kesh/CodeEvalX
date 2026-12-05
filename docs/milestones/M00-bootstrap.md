@@ -86,4 +86,31 @@ before the domain model is agreed (M1/M3).
 
 ## Recap
 
-(filled at the end of the milestone — see `docs/learn/M00-walkthrough.md` for the teaching notes)
+### What I built
+- One repository, three top-level areas (`backend/`, `frontend/`, `docs/`).
+- A Spring Boot 4 API with `GET /api/health` that reports both API and database status.
+- A React 19 + TypeScript SPA that renders that status, with loading / ok / error states.
+- PostgreSQL 16 via Docker Compose, health-checked and started with one command.
+- A dev proxy so the browser never makes a cross-origin request.
+- CI that builds and tests both apps.
+
+### What I learned
+- A vertical slice is worth more than three half-finished layers.
+- `SELECT 1` is enough to prove connectivity, and a health endpoint should *report*
+  failure rather than throw — the UI needs to distinguish "API up, DB down".
+- The Vite proxy removes CORS from local development entirely.
+- Case-insensitive filesystems can silently delete files when renaming by case.
+
+### What I would do differently
+- Nothing structural. If this milestone were repeated: add a `docs/learn` note *before*
+  writing the code, so the explanation drives the implementation rather than describing it.
+
+### Evidence (verified locally on 2026-12-06)
+```
+GET /api/health -> {"api":"UP","database":"UP","version":"0.0.1"}
+stop db         -> {"api":"UP","database":"DOWN","version":"0.0.1"}
+start db        -> {"api":"UP","database":"UP","version":"0.0.1"}
+GET :5173/api/health (through Vite proxy) -> same payload
+./mvnw test -> 5 tests, 0 failures
+npm run build -> success
+```
