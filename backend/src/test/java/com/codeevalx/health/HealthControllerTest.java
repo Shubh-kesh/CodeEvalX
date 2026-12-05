@@ -1,5 +1,6 @@
 package com.codeevalx.health;
 
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -7,10 +8,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * A "slice" test: only the web layer is started, not the whole application.
+ * A "slice" test: only the web layer is started, the service is replaced by a mock.
  * Fast, no database, no port — and it proves the HTTP contract, which is what the
  * frontend actually depends on.
  */
@@ -20,11 +22,27 @@ class HealthControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
+    @MockitoBean
+    private DatabaseHealthService databaseHealthService;
+
     @Test
-    void reportsTheApiUp() throws Exception {
+    void reportsBothComponentsUp() throws Exception {
+        when(databaseHealthService.status()).thenReturn("UP");
+
         mockMvc.perform(get("/api/health"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.api").value("UP"))
+                .andExpect(jsonPath("$.database").value("UP"))
                 .andExpect(jsonPath("$.version").value("0.0.1"));
+    }
+
+    @Test
+    void stillAnswersWhenTheDatabaseIsDown() throws Exception {
+        when(databaseHealthService.status()).thenReturn("DOWN");
+
+        mockMvc.perform(get("/api/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.api").value("UP"))
+                .andExpect(jsonPath("$.database").value("DOWN"));
     }
 }

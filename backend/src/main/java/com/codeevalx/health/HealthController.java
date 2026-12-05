@@ -15,20 +15,25 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/health")
 public class HealthController {
 
+    private final DatabaseHealthService databaseHealthService;
     private final String version;
 
-    public HealthController(@Value("${info.app.version}") String version) {
+    public HealthController(
+            DatabaseHealthService databaseHealthService,
+            @Value("${info.app.version}") String version) {
+        this.databaseHealthService = databaseHealthService;
         this.version = version;
     }
 
     /**
      * GET /api/health -> 200 with a status report.
      *
-     * Later milestones extend this to report the database too. Reporting "healthy" is
-     * different from *being* healthy: the report itself was delivered, hence 200.
+     * Note: this returns 200 even when the database is DOWN, because the *report* was
+     * delivered successfully. `/actuator/health` is the endpoint that uses 503 semantics
+     * for load balancers.
      */
     @GetMapping
     public HealthResponse health() {
-        return new HealthResponse("UP", version);
+        return new HealthResponse("UP", databaseHealthService.status(), version);
     }
 }
