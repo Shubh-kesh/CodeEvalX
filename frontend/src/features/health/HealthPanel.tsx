@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { fetchHealth, type Health } from '../../api/health'
 import { ApiError } from '../../api/client'
 
@@ -15,29 +15,43 @@ const POLL_INTERVAL_MS = 5000
 
 export function HealthPanel() {
   const [state, setState] = useState<State>({ kind: 'loading' })
-
-  const load = useCallback(async () => {
-    try {
-      const health = await fetchHealth()
-      setState({ kind: 'ok', health })
-    } catch (error) {
-      const message =
-        error instanceof ApiError ? error.message : 'Something unexpected happened.'
-      setState({ kind: 'error', message })
-    }
-  }, [])
+  // Bumping this re-runs the effect below — the React way to say "fetch again".
+  const [reloadToken, setReloadToken] = useState(0)
 
   useEffect(() => {
-    void load()
-    const timer = window.setInterval(() => void load(), POLL_INTERVAL_MS)
-    return () => window.clearInterval(timer)
-  }, [load])
+    // Guards against updating state after the component is gone.
+    let cancelled = false
+
+    async function check() {
+      try {
+        const health = await fetchHealth()
+        if (!cancelled) setState({ kind: 'ok', health })
+      } catch (error) {
+        if (cancelled) return
+        const message =
+          error instanceof ApiError ? error.message : 'Something unexpected happened.'
+        setState({ kind: 'error', message })
+      }
+    }
+
+    void check()
+    const timer = window.setInterval(() => void check(), POLL_INTERVAL_MS)
+
+    return () => {
+      cancelled = true
+      window.clearInterval(timer)
+    }
+  }, [reloadToken])
 
   return (
     <section className="panel" aria-live="polite">
       <header className="panel__header">
         <h2>System status</h2>
-        <button type="button" className="button" onClick={() => void load()}>
+        <button
+          type="button"
+          className="button"
+          onClick={() => setReloadToken((token) => token + 1)}
+        >
           Refresh
         </button>
       </header>
