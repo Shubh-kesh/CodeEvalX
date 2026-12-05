@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: codeevalx-api
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/codeevalx}
+    username: ${DB_USER:codeevalx}
+    password: ${DB_PASSWORD:codeevalx}
+    hikari:
+      maximum-pool-size: 5
+      # Fail a health check quickly instead of hanging for the default 30s.
+      connection-timeout: 2000
+
+server:
+  port: ${SERVER_PORT:8080}
+
+info:
+  app:
+    name: CodeEvalX API
+    version: 0.0.1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.codeevalx: INFO
