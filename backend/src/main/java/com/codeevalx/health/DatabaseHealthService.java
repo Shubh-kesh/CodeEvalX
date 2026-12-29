@@ -26,7 +26,7 @@ public class DatabaseHealthService {
     // Constructor injection: Spring sees this constructor and supplies the JdbcTemplate.
     // No field injection, no hidden lookups, easy to construct in a test.
     public DatabaseHealthService(JdbcTemplate jdbcTemplate) {
-        this.jdbcTemplate = jdbcTemplate;
+        this.jdbcTemplate = jdbcTemplate; // injected by Spring Boot
     }
 
     public String status() {
