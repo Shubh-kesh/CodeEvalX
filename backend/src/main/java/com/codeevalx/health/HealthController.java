@@ -15,8 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/health")
 public class HealthController {
 
-    private final DatabaseHealthService databaseHealthService;
-    private final String version;
+    private final DatabaseHealthService databaseHealthService; // injected by Spring Boot
+    private final String version; // injected from application.properties
 
     public HealthController(
             DatabaseHealthService databaseHealthService,
