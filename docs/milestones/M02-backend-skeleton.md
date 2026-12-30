@@ -96,5 +96,6 @@ access logging, formatter, and contract tests using a test-only controller.
 ./mvnw verify         → 21 tests, 0 failures, spotless check passed
 GET /api/health       → unchanged payload + X-Request-Id header
 GET /api/nope         → 404 {"status":404,"code":"NOT_FOUND",...}
-prod profile, no env  → startup fails: placeholder 'DB_URL' could not be resolved
+prod profile, no env  → startup fails (exit 1): DataSource cannot be created because
+                        'url' must start with "jdbc" (DB_URL was never resolved)
 ```

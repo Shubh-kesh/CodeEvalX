@@ -182,10 +182,10 @@ The important lesson is in `prod`:
 url: ${DB_URL}
 ```
 
-No `:default`. If `DB_URL` is missing, Spring **fails at startup** with
-`Could not resolve placeholder 'DB_URL'`. Compare with `${DB_URL:jdbc:postgresql://localhost...}`
-which would silently connect a production server to localhost — a bug you notice only
-after users complain.
+No `:default`. If `DB_URL` is missing, the placeholder is never resolved and Spring
+**fails at startup** while creating the datasource (`'url' must start with "jdbc"`).
+Compare with `${DB_URL:jdbc:postgresql://localhost...}` which would silently connect a
+production server to localhost — a bug you notice only after users complain.
 
 > **Fail fast beats fail weird.** Local/dev may have defaults; production must state
 > everything explicitly. Secrets never live in the repo.
@@ -250,7 +250,7 @@ already decided. Nobody's style is "wrong" — there is simply no style to argue
 | `curl -i -H 'X-Request-Id: my-test-123456' localhost:8080/api/nope` | the same id back in header + body | Client id is echoed when safe |
 | `curl -i -H 'X-Request-Id: x' localhost:8080/api/nope` | a generated UUID instead of `x` | Unsafe input replaced |
 | Look at the API console line for the call above | `... GET /api/nope -> 404 (3 ms)` with `[req=<same id>]` | Access log + MDC |
-| Start with `SPRING_PROFILES_ACTIVE=prod ./mvnw spring-boot:run` (no env) | startup fails on unresolved `DB_URL` | Prod has no defaults |
+| Start with `SPRING_PROFILES_ACTIVE=prod ./mvnw spring-boot:run` (no env) | startup fails: datasource URL is unresolved, not a `jdbc:` URL | Prod has no defaults |
 | Remove `MDC.remove(...)` in `RequestIdFilter` | two log lines can show another request's id | Clean up thread-local state |
 | Break the indentation in any Java file, run `./mvnw verify` | Spotless check fails | Formatting is enforced |
 
