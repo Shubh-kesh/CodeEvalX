@@ -2,6 +2,7 @@ package com.codeevalx;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 /**
  * Smoke test: does the whole application context start?
@@ -10,6 +11,7 @@ import org.springframework.boot.test.context.SpringBootTest;
  * need a running database, because no connection is opened until something asks for one.
  */
 @SpringBootTest
+@ActiveProfiles("test")
 class CodeEvalXApplicationTests {
 
   @Test

@@ -1,0 +1,14 @@
+# Test profile: active via @ActiveProfiles("test") on Spring tests.
+# Tests never open a connection to this database (the pool is lazy and services are
+# mocked), so a placeholder URL is enough — and it keeps tests independent of any .env.
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/codeevalx_test
+    username: codeevalx_test
+    password: codeevalx_test
+
+logging:
+  level:
+    root: WARN
+    com.codeevalx: WARN

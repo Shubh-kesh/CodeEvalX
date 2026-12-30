@@ -1,15 +1,16 @@
+# Shared configuration for ALL profiles. Nothing environment-specific lives here.
+#
+# Profile files:
+#   application-local.yml  (default — used when no profile is set)
+#   application-test.yml   (test sources — @ActiveProfiles("test"))
+#   application-prod.yml   (SPRING_PROFILES_ACTIVE=prod)
+
 spring:
   application:
     name: codeevalx-api
-
-  datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/codeevalx}
-    username: ${DB_USER:codeevalx}
-    password: ${DB_PASSWORD:codeevalx}
-    hikari:
-      maximum-pool-size: 5
-      # Fail a health check quickly instead of hanging for the default 30s.
-      connection-timeout: 2000
+  profiles:
+    # Running with no profile behaves like a developer laptop. Zero env vars required.
+    default: local
 
 server:
   port: ${SERVER_PORT:8080}
@@ -26,8 +27,9 @@ management:
         include: health,info
   endpoint:
     health:
-      show-details: always
+      show-details: never
 
 logging:
   level:
+    root: INFO
     com.codeevalx: INFO

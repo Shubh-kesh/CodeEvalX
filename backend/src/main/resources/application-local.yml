@@ -1,0 +1,25 @@
+# Local development profile (the default when SPRING_PROFILES_ACTIVE is not set).
+# Convenience defaults are fine here: these credentials match docker-compose.yml and
+# only work against localhost.
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/codeevalx}
+    username: ${DB_USER:codeevalx}
+    password: ${DB_PASSWORD:codeevalx}
+    hikari:
+      maximum-pool-size: 5
+      # Fail a health check quickly instead of hanging for the default 30s.
+      connection-timeout: 2000
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.codeevalx: DEBUG
+  pattern:
+    # Every log line shows the request id when we are inside an HTTP request.
+    level: "%5p [req=%X{requestId:-}]"
