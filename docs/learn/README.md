@@ -6,6 +6,7 @@ not built a system end-to-end. Read alongside `docs/milestones/`.
 | Note | Milestone | What it explains |
 |---|---|---|
 | [`M00-bootstrap.md`](./M00-bootstrap.md) | M0 | Client/server, HTTP, ports, layers, DI, Docker, the vertical slice |
+| [`M01-requirements.md`](./M01-requirements.md) | M1 | Testable requirements, user stories, ER modelling, state machines, RBAC, API sketch |
 
 ## How to study with these notes
 
