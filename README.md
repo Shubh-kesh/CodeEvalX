@@ -15,7 +15,7 @@ batch-level and student-level performance analytics.
 | Milestone | Title | Status |
 |---|---|---|
 | M0 | Bootstrap & vertical slice | ✅ done — `v0.0.1` |
-| M1 | Requirements & domain model | ⬜ |
+| M1 | Requirements & domain model | ✅ done — `v0.1.0` |
 | M2 | Backend skeleton | ⬜ |
 | M3 | Database layer | ⬜ |
 | M4 | Auth & RBAC | ⬜ |
