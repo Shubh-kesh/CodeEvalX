@@ -7,6 +7,7 @@ not built a system end-to-end. Read alongside `docs/milestones/`.
 |---|---|---|
 | [`M00-bootstrap.md`](./M00-bootstrap.md) | M0 | Client/server, HTTP, ports, layers, DI, Docker, the vertical slice |
 | [`M01-requirements.md`](./M01-requirements.md) | M1 | Testable requirements, user stories, ER modelling, state machines, RBAC, API sketch |
+| [`M02-backend-skeleton.md`](./M02-backend-skeleton.md) | M2 | Cross-cutting concerns, error contract, filters & MDC, profiles, test slices, Spotless |
 
 ## How to study with these notes
 
