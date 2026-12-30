@@ -82,6 +82,11 @@ docker compose down
 ## Scope discipline
 
 - Requirement changes during a milestone go to `docs/backlog.md`, **not** into the branch.
+- Every milestone records its **testing activity** in `docs/milestones/Mxx-*.md` before
+  release: automated suites, client→backend HTTP checks, backend→DB checks,
+  frontend→backend checks, failure paths, gaps, and a reviewer manual test plan with
+  exact commands/clicks and expected results. Update the table with observed results, not
+  intentions. No milestone is done without this section.
 - New architectural decisions get an ADR in `docs/adr/`.
 - Any milestone that changes structure must update `docs/architecture/` in the same PR.
 

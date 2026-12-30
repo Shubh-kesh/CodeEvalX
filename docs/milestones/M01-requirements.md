@@ -53,6 +53,27 @@ single line of application code.
 - [ ] Glossary defines partial score, assigned problem, public/hidden case, terminal state.
 - [ ] Merged to `main` and tagged `v0.1.0`.
 
+## Testing activity
+
+Recorded 2026-12-30 (backfilled). M1 is docs-only: no executable code, schema, or endpoint
+changed, so runtime tests are not applicable. Testing here means **review and consistency
+checks** of the specification.
+
+| Layer | What was tested | How | Result |
+|---|---|---|---|
+| Requirements | D1–D5 each have a decision, a reason and a change-log entry | manual review of `docs/00-requirements.md` | pass |
+| User stories | all 6 stories have acceptance criteria checkable by test/click | manual review | pass |
+| Access matrix | every endpoint in `docs/api/endpoints.md` maps to one matrix row | cross-check | pass |
+| Data model | every ER table appears in a user story; every story noun classified as entity/column/computed | manual review of `er.md` + story map | pass |
+| State machine | allowed + forbidden transitions, evaluation order, scoring, invariants documented | manual review of `verdict-state-machine.md` | pass |
+| Smoke regression | frozen docs did not change code: diff between `v0.0.1` tag and `main` touches only `docs/` and `README.md` | `git diff --stat v0.0.1 v0.1.0` | pass |
+
+### Reviewer manual test plan (docs-only)
+1. Read `docs/00-requirements.md` and confirm D1–D5 match the intended product rules.
+2. Pick any endpoint in `docs/api/endpoints.md` and find its row in the access matrix.
+3. Pick any table in `docs/architecture/er.md` and find the story that needs it.
+4. Walk a submission in `docs/architecture/verdict-state-machine.md` from `PENDING` to a verdict.
+
 ## API changes
 
 No endpoints added. `docs/api/endpoints.md` sketches all endpoints for v1.

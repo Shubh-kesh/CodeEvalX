@@ -52,6 +52,24 @@ and a real database query — before any business logic exists.
 - [ ] A GitHub Actions run builds backend and frontend.
 - [ ] `main` is tagged `v0.0.1`.
 
+## Testing activity
+
+Recorded 2026-12-06 (backfilled 2026-12-30). Layers changed: PostgreSQL connectivity,
+Spring Boot backend, React frontend, Vite dev proxy.
+
+| Layer | What was tested | How | Result |
+|---|---|---|---|
+| Automated | 5 backend tests — health service UP/DOWN, controller contract, context loads | `cd backend && ./mvnw test` | pass, 0 failures |
+| Backend → DB | `SELECT 1` through the JDBC pool reports database UP | `curl -s localhost:8080/api/health` | `{"api":"UP","database":"UP","version":"0.0.1"}` |
+| Backend → DB (failure) | API survives DB outage and reports DOWN | `docker compose stop db`, hit `/api/health`, `docker compose start db` | `{"api":"UP","database":"DOWN",...}`, API did not crash, back to UP after restart |
+| Frontend build | TypeScript + Vite production build succeeds | `cd frontend && npm run build` | success |
+| Frontend → backend | React health panel reads API through Vite proxy (no CORS) | `npm run dev`, open `http://localhost:5173` | API ✅ and DB ✅ both green; `GET :5173/api/health` returned same payload |
+| CI | Backend + frontend build/test job | GitHub Actions run | green |
+
+### Gaps
+- No browser automation; frontend checks were manual.
+- No database tables yet (M3).
+
 ## API changes
 
 | Method | Path | Auth | Response |
