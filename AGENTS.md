@@ -27,6 +27,8 @@ PostgreSQL. Built incrementally, one milestone per git branch.
 ```bash
 # backend
 cd backend && ./mvnw test
+cd backend && ./mvnw spotless:apply      # format Java (google-java-format)
+cd backend && ./mvnw verify              # format check + tests (what CI runs)
 cd backend && ./mvnw spring-boot:run
 
 # frontend
@@ -46,10 +48,16 @@ docker compose down
 - Layers inside a feature: `*Controller` → `*Service` → `*Repository` → entity/DTO.
 - Controllers do HTTP only: validate, delegate, map to DTO. No business logic.
 - Never return a JPA entity from a controller. Use DTOs (Java `record`).
-- Business errors are thrown as domain exceptions; a `@RestControllerAdvice` maps them
-  to one consistent JSON error envelope: `{ timestamp, status, code, message, path }`.
+- Business errors are thrown as domain exceptions that extend `ApiException`; the single
+  `GlobalExceptionHandler` in `common/error` maps them to the frozen envelope in
+  `docs/api/error-contract.md`. Never build error responses in a controller.
+- Every request has a request id (`common/web/RequestIdFilter`): it is in the MDC, the
+  `X-Request-Id` response header and error bodies. Do not add it to log lines manually.
+- Cross-cutting code shared by features lives under `com.codeevalx.common`. If only one
+  feature uses it, it stays in that feature.
 - Configuration comes from environment variables with safe local defaults
-  (`application.yml` + `.env.example`). **Never commit secrets.**
+  (`application.yml` + profile files + `.env.example`). **Never commit secrets.**
+  `prod` profile must have no defaults for DB settings.
 - Schema changes only through Flyway migrations. Never `ddl-auto=update`.
 - Prefer constructor injection. No field injection. No Lombok in teaching code —
   explicit code is easier to explain.
