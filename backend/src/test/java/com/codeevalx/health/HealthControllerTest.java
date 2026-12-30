@@ -2,6 +2,7 @@ package com.codeevalx.health;
 
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -44,5 +45,14 @@ class HealthControllerTest {
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.api").value("UP"))
         .andExpect(jsonPath("$.database").value("DOWN"));
+  }
+
+  @Test
+  void everyResponseCarriesARequestIdHeader() throws Exception {
+    when(databaseHealthService.status()).thenReturn("UP");
+
+    mockMvc
+        .perform(get("/api/health").header("X-Request-Id", "health-check-0001"))
+        .andExpect(header().string("X-Request-Id", "health-check-0001"));
   }
 }
