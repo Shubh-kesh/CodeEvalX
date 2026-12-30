@@ -14,30 +14,28 @@ import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
- * Pure unit test: no Spring at all. Mockito fakes the JdbcTemplate so we can simulate
- * both a healthy and an unreachable database in milliseconds.
+ * Pure unit test: no Spring at all. Mockito fakes the JdbcTemplate so we can simulate both a
+ * healthy and an unreachable database in milliseconds.
  */
 @ExtendWith(MockitoExtension.class)
 class DatabaseHealthServiceTest {
 
-    @Mock
-    private JdbcTemplate jdbcTemplate;
+  @Mock private JdbcTemplate jdbcTemplate;
 
-    @InjectMocks
-    private DatabaseHealthService service;
+  @InjectMocks private DatabaseHealthService service;
 
-    @Test
-    void returnsUpWhenTheQuerySucceeds() {
-        when(jdbcTemplate.queryForObject("SELECT 1", Integer.class)).thenReturn(1);
+  @Test
+  void returnsUpWhenTheQuerySucceeds() {
+    when(jdbcTemplate.queryForObject("SELECT 1", Integer.class)).thenReturn(1);
 
-        assertThat(service.status()).isEqualTo("UP");
-    }
+    assertThat(service.status()).isEqualTo("UP");
+  }
 
-    @Test
-    void returnsDownWhenTheConnectionFails() {
-        when(jdbcTemplate.queryForObject(anyString(), eq(Integer.class)))
-                .thenThrow(new DataAccessResourceFailureException("connection refused"));
+  @Test
+  void returnsDownWhenTheConnectionFails() {
+    when(jdbcTemplate.queryForObject(anyString(), eq(Integer.class)))
+        .thenThrow(new DataAccessResourceFailureException("connection refused"));
 
-        assertThat(service.status()).isEqualTo("DOWN");
-    }
+    assertThat(service.status()).isEqualTo("DOWN");
+  }
 }
