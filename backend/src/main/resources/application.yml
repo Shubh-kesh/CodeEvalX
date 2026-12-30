@@ -18,7 +18,7 @@ server:
 info:
   app:
     name: CodeEvalX API
-    version: 0.0.1
+    version: 0.2.0
 
 management:
   endpoints:

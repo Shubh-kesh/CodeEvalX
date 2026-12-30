@@ -33,7 +33,7 @@ class HealthControllerTest {
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.api").value("UP"))
         .andExpect(jsonPath("$.database").value("UP"))
-        .andExpect(jsonPath("$.version").value("0.0.1"));
+        .andExpect(jsonPath("$.version").value("0.2.0"));
   }
 
   @Test
