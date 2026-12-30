@@ -5,9 +5,10 @@ the system. Read them in order:
 
 1. `context.md` — who uses the system and what it talks to.
 2. `containers.md` — the deployable/runnable pieces and the protocol between them.
-3. `er.md` — the data model (frozen v1 at M1; becomes SQL in M3).
-4. `verdict-state-machine.md` — how a submission moves from `PENDING` to a final verdict.
-5. `sequence-submit.md` — the submission flow end to end (added at M7).
+3. `backend-conventions.md` — package layout, layers, request lifecycle, config profiles, logging, tests.
+4. `er.md` — the data model (frozen v1 at M1; becomes SQL in M3).
+5. `verdict-state-machine.md` — how a submission moves from `PENDING` to a final verdict.
+6. `sequence-submit.md` — the submission flow end to end (added at M7).
 
 > Rule: any milestone that changes structure updates these files **in the same branch**.
 > `git log docs/architecture` is therefore a history of the system's design.

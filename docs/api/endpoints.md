@@ -12,7 +12,8 @@ documented in `docs/api/openapi.yaml` from M4.
 | Base path | `/api` |
 | Format | JSON only (`Content-Type: application/json`) |
 | Auth | `Authorization: Bearer <token>` (JWT, obtained from `/api/auth/login`) |
-| Errors | One envelope: `{ "timestamp", "status", "code", "message", "path" }` |
+| Errors | Frozen envelope — see [`error-contract.md`](./error-contract.md) (includes `requestId` and optional `fieldErrors`) |
+| Tracing | Every response carries `X-Request-Id`; a client-supplied safe id is echoed |
 | Not found vs forbidden | `404` when the resource does not exist **or** the caller may not know it exists; `403` only when the caller can see the resource but not act |
 | Validation | `400` with field-level messages |
 | Conflict | `409` for rule violations (duplicate email, problem has submissions, …) |
